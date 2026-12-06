@@ -18,13 +18,31 @@ const ogDescription = description ?? "Ingeniería web para marcas con visión de
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
-const structuredData = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  name: "Iberian Web",
-  url: "https://iberianweb.dev",
-  description: defaultDescription,
-};
+const structuredData = [
+  // 1. Esquema del Sitio Web
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Iberian Web",
+    "url": "https://iberianweb.com",
+    "description": defaultDescription,
+  },
+  // 2. Esquema de la Organización / Empresa
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization", // También puedes usar "ProfessionalService"
+    "name": "Iberian Web",
+    "url": "https://iberianweb.com",
+    // "logo": "https://iberianweb.com/logo.png", // URL absoluta a tu logo (recomendado)
+    "description": defaultDescription,
+    "sameAs": [
+      // Aquí puedes añadir los enlaces a tus redes sociales (opcional)
+      // "https://twitter.com/iberianweb",
+      // "https://linkedin.com/company/iberianweb",
+      // "https://github.com/iberianweb"
+    ]
+  }
+];
 ---
 
 <!doctype html>
